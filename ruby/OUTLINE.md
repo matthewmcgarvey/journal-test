@@ -2,7 +2,7 @@
 
 ## Service
 
-Build a Ruby on Rails API-only service backed by PostgreSQL. The PostgreSQL instance must be built from a Dockerfile in this project; provide a Compose configuration to run it locally with a persistent data volume, configurable credentials, and a configurable host port (default `5432`). Local defaults are for development only.
+Build a Ruby on Rails API-only service backed by PostgreSQL. Its PostgreSQL service is defined in the repository-root Docker Compose file, uses a persistent data volume, has configurable credentials, and uses the configurable `RUBY_POSTGRES_PORT` host port (`5432` by default). Local defaults are for development only.
 
 The service journals financial transfers. Its API returns JSON. Monetary values are integer cents (for example, `$10.99` is `1099`).
 

@@ -57,10 +57,10 @@ CREATE TABLE public.account_balances (
     running_balance integer NOT NULL,
     created_at timestamp(6) without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL
 );
-ALTER TABLE ONLY public.account_balances ALTER COLUMN id SET (pg_attver=31763464);
-ALTER TABLE ONLY public.account_balances ALTER COLUMN account_id SET (pg_attver=31763464);
-ALTER TABLE ONLY public.account_balances ALTER COLUMN running_balance SET (pg_attver=31763464);
-ALTER TABLE ONLY public.account_balances ALTER COLUMN created_at SET (pg_attver=31763464);
+ALTER TABLE ONLY public.account_balances ALTER COLUMN id SET (pg_attver=31572880);
+ALTER TABLE ONLY public.account_balances ALTER COLUMN account_id SET (pg_attver=31572880);
+ALTER TABLE ONLY public.account_balances ALTER COLUMN running_balance SET (pg_attver=31572880);
+ALTER TABLE ONLY public.account_balances ALTER COLUMN created_at SET (pg_attver=31572880);
 
 
 --
@@ -93,10 +93,10 @@ CREATE TABLE public.accounts (
     track_balance boolean DEFAULT true NOT NULL,
     created_at timestamp(6) without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL
 );
-ALTER TABLE ONLY public.accounts ALTER COLUMN id SET (pg_attver=31672920);
-ALTER TABLE ONLY public.accounts ALTER COLUMN external_id SET (pg_attver=31672920);
-ALTER TABLE ONLY public.accounts ALTER COLUMN track_balance SET (pg_attver=31672920);
-ALTER TABLE ONLY public.accounts ALTER COLUMN created_at SET (pg_attver=31672920);
+ALTER TABLE ONLY public.accounts ALTER COLUMN id SET (pg_attver=31460144);
+ALTER TABLE ONLY public.accounts ALTER COLUMN external_id SET (pg_attver=31460144);
+ALTER TABLE ONLY public.accounts ALTER COLUMN track_balance SET (pg_attver=31460144);
+ALTER TABLE ONLY public.accounts ALTER COLUMN created_at SET (pg_attver=31460144);
 
 
 --
@@ -129,10 +129,10 @@ CREATE TABLE public.ar_internal_metadata (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.ar_internal_metadata ALTER COLUMN key SET (pg_attver=31654472);
-ALTER TABLE ONLY public.ar_internal_metadata ALTER COLUMN value SET (pg_attver=31654472);
-ALTER TABLE ONLY public.ar_internal_metadata ALTER COLUMN created_at SET (pg_attver=31654472);
-ALTER TABLE ONLY public.ar_internal_metadata ALTER COLUMN updated_at SET (pg_attver=31654472);
+ALTER TABLE ONLY public.ar_internal_metadata ALTER COLUMN key SET (pg_attver=31433880);
+ALTER TABLE ONLY public.ar_internal_metadata ALTER COLUMN value SET (pg_attver=31433880);
+ALTER TABLE ONLY public.ar_internal_metadata ALTER COLUMN created_at SET (pg_attver=31433880);
+ALTER TABLE ONLY public.ar_internal_metadata ALTER COLUMN updated_at SET (pg_attver=31433880);
 
 
 --
@@ -147,11 +147,11 @@ CREATE TABLE public.entries (
     debit boolean NOT NULL,
     CONSTRAINT entries_amount_positive CHECK ((amount > 0))
 );
-ALTER TABLE ONLY public.entries ALTER COLUMN id SET (pg_attver=31731616);
-ALTER TABLE ONLY public.entries ALTER COLUMN account_id SET (pg_attver=31731616);
-ALTER TABLE ONLY public.entries ALTER COLUMN transfer_id SET (pg_attver=31731616);
-ALTER TABLE ONLY public.entries ALTER COLUMN amount SET (pg_attver=31731616);
-ALTER TABLE ONLY public.entries ALTER COLUMN debit SET (pg_attver=31731616);
+ALTER TABLE ONLY public.entries ALTER COLUMN id SET (pg_attver=31539088);
+ALTER TABLE ONLY public.entries ALTER COLUMN account_id SET (pg_attver=31539088);
+ALTER TABLE ONLY public.entries ALTER COLUMN transfer_id SET (pg_attver=31539088);
+ALTER TABLE ONLY public.entries ALTER COLUMN amount SET (pg_attver=31539088);
+ALTER TABLE ONLY public.entries ALTER COLUMN debit SET (pg_attver=31539088);
 
 
 --
@@ -181,7 +181,7 @@ ALTER SEQUENCE public.entries_id_seq OWNED BY public.entries.id;
 CREATE TABLE public.schema_migrations (
     version character varying NOT NULL
 );
-ALTER TABLE ONLY public.schema_migrations ALTER COLUMN version SET (pg_attver=31636160);
+ALTER TABLE ONLY public.schema_migrations ALTER COLUMN version SET (pg_attver=31313912);
 
 
 --
@@ -198,12 +198,12 @@ CREATE TABLE public.transfers (
     CONSTRAINT transfers_accounts_differ CHECK ((debit_account_id <> credit_account_id)),
     CONSTRAINT transfers_amount_positive CHECK ((amount > 0))
 );
-ALTER TABLE ONLY public.transfers ALTER COLUMN id SET (pg_attver=31694968);
-ALTER TABLE ONLY public.transfers ALTER COLUMN external_id SET (pg_attver=31694968);
-ALTER TABLE ONLY public.transfers ALTER COLUMN debit_account_id SET (pg_attver=31694968);
-ALTER TABLE ONLY public.transfers ALTER COLUMN credit_account_id SET (pg_attver=31694968);
-ALTER TABLE ONLY public.transfers ALTER COLUMN amount SET (pg_attver=31694968);
-ALTER TABLE ONLY public.transfers ALTER COLUMN created_at SET (pg_attver=31694968);
+ALTER TABLE ONLY public.transfers ALTER COLUMN id SET (pg_attver=31502440);
+ALTER TABLE ONLY public.transfers ALTER COLUMN external_id SET (pg_attver=31502440);
+ALTER TABLE ONLY public.transfers ALTER COLUMN debit_account_id SET (pg_attver=31502440);
+ALTER TABLE ONLY public.transfers ALTER COLUMN credit_account_id SET (pg_attver=31502440);
+ALTER TABLE ONLY public.transfers ALTER COLUMN amount SET (pg_attver=31502440);
+ALTER TABLE ONLY public.transfers ALTER COLUMN created_at SET (pg_attver=31502440);
 
 
 --
@@ -441,3 +441,4 @@ SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
 ('20261113034730');
+

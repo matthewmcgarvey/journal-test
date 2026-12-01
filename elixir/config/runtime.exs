@@ -34,7 +34,7 @@ if config_env() != :prod do
     username: System.get_env("POSTGRES_USER", "app"),
     password: System.get_env("POSTGRES_PASSWORD", "app"),
     hostname: System.get_env("POSTGRES_HOST", "localhost"),
-    port: String.to_integer(System.get_env("POSTGRES_PORT", "5432")),
+    port: String.to_integer(System.get_env("ELIXIR_POSTGRES_PORT", "5433")),
     database: if(config_env() == :test, do: test_database, else: database_name),
     pool_size: if(config_env() == :test, do: System.schedulers_online() * 2, else: 10)
 end

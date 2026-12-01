@@ -2,7 +2,7 @@
 
 ## Service
 
-Build a API service in Elixir backed by PostgreSQL. The PostgreSQL instance must be initiated through a docker compose file, have configurable credentials, and a configurable host port (default `5432`). Local defaults are for development only. This is only a proof-of-concept so do not consider production usage or needs.
+Build an API service in Elixir backed by PostgreSQL. Its PostgreSQL service is defined in the repository-root Docker Compose file, has configurable credentials, and uses the configurable `ELIXIR_POSTGRES_PORT` host port (`5433` by default). Local defaults are for development only. This is only a proof-of-concept so do not consider production usage or needs.
 
 The service journals financial transfers. Its API returns JSON. Monetary values are integer cents (for example, `$10.99` is `1099`).
 

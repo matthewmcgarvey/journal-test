@@ -60,7 +60,7 @@
 ### 6. Run project checks
 
 - Run formatting checks and the targeted/full `mix test` suite.
-- Verify Compose configuration with `docker compose config` and exercise migrations against the Compose database.
+- Verify Compose configuration with `docker compose -f ../docker-compose.yml config` and exercise migrations against the root Compose database service.
 - Review the resulting API routes and constraints against `OUTLINE.md`.
 
 ## Assumptions to keep explicit

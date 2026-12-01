@@ -8,7 +8,7 @@ Build a small Go API service in a PostgreSQL-backed proof-of-concept that journa
 - Database driver: pgx via `database/sql`
 - Migrations: `golang-migrate/migrate` with SQL migration files
 - SQL generation: sqlc v1.29.0
-- Local database runtime: Docker Compose for PostgreSQL
+- Local database runtime: repository-root Docker Compose service `postgres-golang`, exposed on host port `5435` by default; start it from the repository root with `docker compose up -d postgres-golang`
 
 ## High-level architecture
 - `cmd/server`: application entrypoints

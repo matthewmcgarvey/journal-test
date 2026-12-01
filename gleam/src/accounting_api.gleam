@@ -15,7 +15,7 @@ pub fn main() -> Nil {
   let database_config =
     pog.default_config(pool_name)
     |> pog.host(environment("POSTGRES_HOST", "localhost"))
-    |> pog.port(environment_int("POSTGRES_PORT", 5432))
+    |> pog.port(environment_int("GLEAM_POSTGRES_PORT", 5434))
     |> pog.database(environment("POSTGRES_DB", "accounting"))
     |> pog.user(environment("POSTGRES_USER", "app"))
     |> pog.password(Some(environment("POSTGRES_PASSWORD", "app")))

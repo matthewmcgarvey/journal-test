@@ -5,16 +5,19 @@ integer cents.
 
 ## Run locally
 
-Start PostgreSQL with Docker Compose:
+From this directory, start the Gleam PostgreSQL service from the root Compose
+file:
 
 ```sh
-docker compose up -d
+docker compose -f ../docker-compose.yml up -d postgres-gleam
 ```
 
 The local development defaults are `app` / `app` and database `accounting` on
-host port `5432`. Override them with `POSTGRES_USER`, `POSTGRES_PASSWORD`,
-`POSTGRES_DB`, and `POSTGRES_PORT`. The service reads the same database
-credentials and port, plus `POSTGRES_HOST` (default `localhost`). Set `PORT` to
+host port `5434`. Override the port with `GLEAM_POSTGRES_PORT` in both the
+environment used by Compose and the app. Database credentials and name use
+`POSTGRES_USER`, `POSTGRES_PASSWORD`, and `POSTGRES_DB`; `POSTGRES_HOST`
+defaults to `localhost`. The root Compose file starts all five isolated
+databases with `docker compose up -d` from the repository root. Set `PORT` to
 change the HTTP port (default `8000`).
 
 Run the service:

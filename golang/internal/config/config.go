@@ -14,9 +14,15 @@ type Config struct {
 
 func Load() Config {
 	cfg := Config{
-		Env:         getEnv("APP_ENV", "development"),
-		Port:        getEnvInt("APP_PORT", 8080),
-		DatabaseURL: getEnv("DATABASE_URL", "postgres://app:app@localhost:5432/accounting?sslmode=disable"),
+		Env:  getEnv("APP_ENV", "development"),
+		Port: getEnvInt("APP_PORT", 8080),
+		DatabaseURL: getEnv(
+			"DATABASE_URL",
+			fmt.Sprintf(
+				"postgres://app:app@localhost:%s/accounting?sslmode=disable",
+				getEnv("GOLANG_POSTGRES_PORT", "5435"),
+			),
+		),
 	}
 
 	if cfg.Env == "production" {
@@ -52,5 +58,5 @@ func (c Config) PostgresURL() string {
 }
 
 func Example() string {
-	return fmt.Sprintf("database=%s port=%d", "accounting", 5432)
+	return fmt.Sprintf("database=%s port=%d", "accounting", 5435)
 }

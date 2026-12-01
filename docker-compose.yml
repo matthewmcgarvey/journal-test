@@ -1,0 +1,78 @@
+services:
+  postgres-elixir:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-app}
+      POSTGRES_DB: ${POSTGRES_DB:-accounting}
+    ports:
+      - "${ELIXIR_POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - elixir_postgres_data:/var/lib/postgresql/data
+
+  postgres-gleam:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-app}
+      POSTGRES_DB: ${POSTGRES_DB:-accounting}
+    ports:
+      - "${GLEAM_POSTGRES_PORT:-5434}:5432"
+    volumes:
+      - gleam_postgres_data:/var/lib/postgresql/data
+
+  postgres-golang:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-app}
+      POSTGRES_DB: ${POSTGRES_DB:-accounting}
+    ports:
+      - "${GOLANG_POSTGRES_PORT:-5435}:5432"
+    volumes:
+      - golang_postgres_data:/var/lib/postgresql/data
+
+  postgres-ocaml:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-app}
+      POSTGRES_DB: ${POSTGRES_DB:-accounting}
+    ports:
+      - "${OCAML_POSTGRES_PORT:-5436}:5432"
+    volumes:
+      - ocaml_postgres_data:/var/lib/postgresql/data
+
+  postgres-ruby:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-transaction_journal_development}
+      POSTGRES_USER: ${POSTGRES_USER:-transaction_journal}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local_dev_password}
+    ports:
+      - "${RUBY_POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - ruby_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+volumes:
+  elixir_postgres_data:
+    name: elixir_postgres_data
+  gleam_postgres_data:
+    name: gleam_postgres_data
+  golang_postgres_data:
+    name: golang_postgres_data
+  ocaml_postgres_data:
+    name: ocaml_postgres_data
+  ruby_postgres_data:
+    name: ruby_postgres_data

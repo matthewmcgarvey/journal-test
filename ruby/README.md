@@ -10,13 +10,19 @@ A Ruby on Rails JSON API for recording transfers between accounts.
 
 ## Start PostgreSQL
 
-Build and start the PostgreSQL service:
+From this directory, start the Ruby PostgreSQL service from the root Compose
+file:
 
 ```sh
-docker compose up -d postgres
+docker compose -f ../docker-compose.yml up -d postgres-ruby
 ```
 
-The database image is built from `docker/postgres/Dockerfile`. The service persists data in the `postgres_data` volume and publishes port `5432` by default.
+The database uses `postgres:17-alpine`, persists data in the `ruby_postgres_data`
+volume, and publishes host port `5432` by default. From the repository root,
+`docker compose up -d` starts all five isolated database services.
+When migrating from the previous per-project Compose setup, stop its
+`ruby-journal-postgres` container before starting the consolidated stack so the
+new Ruby service can bind port `5432`; the `ruby_postgres_data` volume is reused.
 
 The local defaults are:
 
@@ -24,17 +30,24 @@ The local defaults are:
 - Username: `transaction_journal`
 - Password: `local_dev_password`
 
-Override `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, or `POSTGRES_PORT` in the environment to customize the local container. Rails uses `DATABASE_HOST`, `DATABASE_PORT` (or `POSTGRES_PORT`), `POSTGRES_USER`, and `POSTGRES_PASSWORD`. These defaults are for local development only.
+Override `POSTGRES_DB`, `POSTGRES_USER`, or `POSTGRES_PASSWORD` to customize
+the database credentials. Set `RUBY_POSTGRES_PORT` in the environment used by
+Compose and Rails to change the host port. Rails also accepts `DATABASE_HOST`
+and the legacy `DATABASE_PORT` / `POSTGRES_PORT` settings. These defaults are
+for local development only.
 
 ## Set up the application
+
+PostgreSQL may run in Docker Compose; run the Rails application directly on the
+host, not in Docker.
 
 ```sh
 bundle install
 bin/rails db:create db:migrate
-bin/rails server
+bin/rails server -b 127.0.0.1
 ```
 
-The API is available at `http://localhost:3000`.
+The locally running API is available at `http://127.0.0.1:3000`.
 
 ## API
 
