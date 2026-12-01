@@ -65,6 +65,24 @@ services:
       retries: 5
       start_period: 5s
 
+  postgres-ruby-roda:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${RUBY_RODA_POSTGRES_DB:-transaction_journal_roda_development}
+      POSTGRES_USER: ${POSTGRES_USER:-transaction_journal}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local_dev_password}
+    ports:
+      - "${RUBY_RODA_POSTGRES_PORT:-5437}:5432"
+    volumes:
+      - ruby_roda_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
 volumes:
   elixir_postgres_data:
     name: elixir_postgres_data
@@ -76,3 +94,5 @@ volumes:
     name: ocaml_postgres_data
   ruby_postgres_data:
     name: ruby_postgres_data
+  ruby_roda_postgres_data:
+    name: ruby_roda_postgres_data

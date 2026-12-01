@@ -31,6 +31,7 @@ From the repository root, run the script for the API you want to measure:
 ./benchmark-go.sh
 ./benchmark-ocaml.sh
 ./benchmark-ruby.sh
+./benchmark-ruby-roda.sh
 ```
 
 By default, each script runs 10 tracked accounts, 1,000 transfers, 100 cents
@@ -50,12 +51,14 @@ The defaults use these local API and database ports:
 | Go | 8080 | 5435 |
 | OCaml | 4001 | 5436 |
 | Ruby | 3000 | 5432 |
+| Ruby Roda | 3001 | 5437 |
 
-Change an API port with `PORT` for Elixir, Gleam, OCaml, or Ruby; use `APP_PORT`
-for Go. The scripts use the database port environment variables documented by
-each project (for example, `ELIXIR_POSTGRES_PORT` or `RUBY_POSTGRES_PORT`).
+Change an API port with `PORT` for Elixir, Gleam, OCaml, Ruby, or Ruby Roda;
+use `APP_PORT` for Go. The scripts use the database port environment variables
+documented by each project (for example, `ELIXIR_POSTGRES_PORT`,
+`RUBY_POSTGRES_PORT`, or `RUBY_RODA_POSTGRES_PORT`).
 
-To run all five with the same options, run them sequentially to avoid competing
+To run all six with the same options, run them sequentially to avoid competing
 for machine resources:
 
 ```sh
@@ -64,7 +67,8 @@ for script in \
   ./benchmark-gleam.sh \
   ./benchmark-go.sh \
   ./benchmark-ocaml.sh \
-  ./benchmark-ruby.sh
+  ./benchmark-ruby.sh \
+  ./benchmark-ruby-roda.sh
 do
   "$script" --accounts 10 --transfers 1000 --amount 100 --concurrency 10
 done
