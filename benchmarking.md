@@ -70,21 +70,23 @@ PostgreSQL environment variables above and generates a temporary
 `SECRET_KEY_BASE` for each run; set `DATABASE_URL` or `SECRET_KEY_BASE` to
 override those defaults.
 
-To run all six with the same options, run them sequentially to avoid competing
-for machine resources:
+## Run all and save a report
+
+Run all six APIs sequentially with the default workload and create a
+timestamped Markdown report under `benchmark-runs/`:
 
 ```sh
-for script in \
-  ./benchmark-elixir.sh \
-  ./benchmark-gleam.sh \
-  ./benchmark-go.sh \
-  ./benchmark-ocaml.sh \
-  ./benchmark-ruby.sh \
-  ./benchmark-ruby-roda.sh
-do
-  "$script" --accounts 1000 --transfers 100000 --amount 100 --concurrency 10
-done
+./run-benchmarks.sh
 ```
+
+Pass benchmark options through to every API when needed:
+
+```sh
+./run-benchmarks.sh --accounts 20 --transfers 2000 --amount 250 --concurrency 25
+```
+
+The script continues after a failed API, records failures in the report, and
+returns a nonzero exit status if any run fails.
 
 ## Run against an already-running API
 

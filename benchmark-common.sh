@@ -39,13 +39,13 @@ _cleanup_benchmark_server() {
 _probe_api() {
   local port=$1
 
-  if curl --silent --fail --max-time 1 \
+  if curl --silent --fail --max-time 5 \
     "http://127.0.0.1:$port/api/v1/accounts" >/dev/null 2>&1; then
     printf 'http://127.0.0.1:%s' "$port"
     return 0
   fi
 
-  if curl --silent --fail --max-time 1 \
+  if curl --silent --fail --max-time 5 \
     "http://[::1]:$port/api/v1/accounts" >/dev/null 2>&1; then
     printf 'http://[::1]:%s' "$port"
     return 0
