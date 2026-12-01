@@ -1,7 +1,7 @@
 # Local API Benchmark Results
 
 **Run date:** December 1, 2026  
-**Environment:** Local Linux host with the project's PostgreSQL containers already running. Each API was started and benchmarked sequentially using its root-level script: [Elixir](./benchmark-elixir.sh), [Gleam](./benchmark-gleam.sh), [Go](./benchmark-go.sh), [OCaml](./benchmark-ocaml.sh), or [Ruby](./benchmark-ruby.sh).
+**Environment:** Local Linux host with the PostgreSQL services accepting connections. Each API was started and benchmarked sequentially using its root-level script: [Elixir](./benchmark-elixir.sh), [Gleam](./benchmark-gleam.sh), [Go](./benchmark-go.sh), [OCaml](./benchmark-ocaml.sh), [Ruby](./benchmark-ruby.sh), and [Ruby Roda](./benchmark-ruby-roda.sh).
 
 ## Workload
 
@@ -18,18 +18,19 @@ The reported transfer time and throughput cover the concurrent transfer workload
 
 | API | API URL | Setup | Transfer time | Throughput | Mean latency | p50 | p95 | p99 | Outcome |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|
-| Go | `http://127.0.0.1:8080` | 0.058 s | 0.970 s | **1,031.45 transfers/s** | 9.47 ms | 7.17 ms | 23.57 ms | 30.00 ms | 1,000/1,000; balances passed |
-| OCaml | `http://[::1]:4001` | 0.053 s | 0.972 s | **1,029.15 transfers/s** | 9.45 ms | 7.57 ms | **19.62 ms** | 38.01 ms | 1,000/1,000; balances passed |
-| Gleam | `http://127.0.0.1:8000` | 0.089 s | 1.108 s | **902.80 transfers/s** | 10.81 ms | 8.26 ms | 25.51 ms | 32.76 ms | 1,000/1,000; balances passed |
-| Elixir | `http://127.0.0.1:4000` | 0.199 s | 1.532 s | **652.81 transfers/s** | 15.07 ms | 14.72 ms | 21.19 ms | 24.54 ms | 1,000/1,000; balances passed |
-| Ruby | `http://127.0.0.1:3000` | 0.264 s | 11.603 s | **86.18 transfers/s** | 115.42 ms | 111.76 ms | 138.40 ms | 143.29 ms | 1,000/1,000; balances passed |
+| OCaml | `http://[::1]:4001` | 0.052 s | 0.962 s | **1,039.10 transfers/s** | 9.36 ms | 7.96 ms | **19.64 ms** | 34.41 ms | 1,000/1,000; balances passed |
+| Go | `http://127.0.0.1:8080` | 0.056 s | 0.978 s | **1,022.34 transfers/s** | 9.49 ms | 6.93 ms | 24.41 ms | 29.38 ms | 1,000/1,000; balances passed |
+| Gleam | `http://127.0.0.1:8000` | 0.089 s | 1.034 s | **967.53 transfers/s** | 10.11 ms | 8.18 ms | 23.24 ms | 29.51 ms | 1,000/1,000; balances passed |
+| Ruby Roda | `http://127.0.0.1:3001` | 0.079 s | 1.453 s | **688.39 transfers/s** | 14.30 ms | 14.07 ms | 19.90 ms | 24.84 ms | 1,000/1,000; balances passed |
+| Elixir | `http://127.0.0.1:4000` | 0.187 s | 1.553 s | **643.89 transfers/s** | 15.12 ms | 14.41 ms | 21.64 ms | 39.67 ms | 1,000/1,000; balances passed |
+| Ruby | `http://127.0.0.1:3000` | 0.266 s | 11.486 s | **87.06 transfers/s** | 114.26 ms | 111.00 ms | 136.60 ms | 141.79 ms | 1,000/1,000; balances passed |
 
 ## Findings
 
-- Go and OCaml had nearly identical throughput in this run; OCaml was about 0.2% below Go. OCaml had the lowest p95 latency at 19.62 ms.
-- Gleam reached 87.5% of Go's throughput, followed by Elixir at 63.3%.
-- Ruby reached 8.4% of Go's throughput in this workload and had the highest median and p95 latency.
-- All five APIs returned HTTP 201 for every benchmark transfer and passed the final balance checks.
+- OCaml and Go led this run at 1,039 and 1,022 transfers/s, respectively. OCaml also had the lowest p95 latency at 19.64 ms.
+- Gleam reached 968 transfers/s. Ruby Roda reached 688 transfers/s, slightly ahead of Elixir at 644 transfers/s.
+- Rails Ruby reached 87 transfers/s and had the highest median and p95 latency.
+- All six APIs returned HTTP 201 for every benchmark transfer and passed the final balance checks.
 
 ## Caveats
 
