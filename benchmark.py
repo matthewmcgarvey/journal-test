@@ -49,14 +49,14 @@ def parse_args():
     parser.add_argument(
         "--accounts",
         type=int,
-        default=10,
-        help="tracked accounts to create (default: 10; minimum: 2)",
+        default=1000,
+        help="tracked accounts to create (default: 1000; minimum: 2)",
     )
     parser.add_argument(
         "--transfers",
         type=int,
-        default=1000,
-        help="benchmark transfers to create (default: 1000)",
+        default=100000,
+        help="benchmark transfers to create (default: 100000)",
     )
     parser.add_argument(
         "--amount",

@@ -34,7 +34,7 @@ From the repository root, run the script for the API you want to measure:
 ./benchmark-ruby-roda.sh
 ```
 
-By default, each script runs 10 tracked accounts, 1,000 transfers, 100 cents
+By default, each script runs 1,000 tracked accounts, 100,000 transfers, 100 cents
 per transfer, and a maximum concurrency of 10. For example:
 
 ```sh
@@ -82,7 +82,7 @@ for script in \
   ./benchmark-ruby.sh \
   ./benchmark-ruby-roda.sh
 do
-  "$script" --accounts 10 --transfers 1000 --amount 100 --concurrency 10
+  "$script" --accounts 1000 --transfers 100000 --amount 100 --concurrency 10
 done
 ```
 
@@ -105,8 +105,8 @@ Remote hosts, credentials, URL paths, query strings, and fragments are rejected.
 | Option | Default | Description |
 |---|---:|---|
 | `--base-url URL` | `http://127.0.0.1:8080` | Local API origin; used for direct runs. |
-| `--accounts N` | `10` | Number of tracked accounts to create; minimum 2. |
-| `--transfers N` | `1000` | Number of concurrent-workload transfers; minimum 1. |
+| `--accounts N` | `1000` | Number of tracked accounts to create; minimum 2. |
+| `--transfers N` | `100000` | Number of concurrent-workload transfers; minimum 1. |
 | `--amount CENTS` | `100` | Amount per transfer in integer cents; must be positive. |
 | `--concurrency N` | `10` | Maximum simultaneous transfer requests; minimum 1. |
 | `--timeout SECONDS` | `5` | Timeout for each HTTP request; must be positive. |
