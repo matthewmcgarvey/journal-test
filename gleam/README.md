@@ -44,7 +44,8 @@ Create requests use an `account` or `transfer` JSON wrapper. For example:
 }
 ```
 
-Success responses wrap the resource or collection under its resource name.
+Successful single-resource responses are bare JSON objects; index responses
+are bare JSON arrays.
 Request errors return JSON: `400` for a missing wrapper, `404` for a missing
 account or transfer, `409` for a duplicate external ID, and `422` for invalid
 input or insufficient tracked balance.

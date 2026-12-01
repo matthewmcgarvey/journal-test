@@ -59,7 +59,7 @@ func (h *Handler) listAccounts(c *gin.Context) {
 		writeServiceError(c, err)
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"accounts": accounts})
+	c.JSON(http.StatusOK, accounts)
 }
 
 func (h *Handler) showAccount(c *gin.Context) {
@@ -73,7 +73,7 @@ func (h *Handler) showAccount(c *gin.Context) {
 		writeServiceError(c, err)
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"account": account})
+	c.JSON(http.StatusOK, account)
 }
 
 func (h *Handler) createAccount(c *gin.Context) {
@@ -96,7 +96,7 @@ func (h *Handler) createAccount(c *gin.Context) {
 		writeServiceError(c, err)
 		return
 	}
-	c.JSON(http.StatusCreated, gin.H{"account": account})
+	c.JSON(http.StatusCreated, account)
 }
 
 func (h *Handler) listTransfers(c *gin.Context) {
@@ -105,7 +105,7 @@ func (h *Handler) listTransfers(c *gin.Context) {
 		writeServiceError(c, err)
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"transfers": transfers})
+	c.JSON(http.StatusOK, transfers)
 }
 
 func (h *Handler) showTransfer(c *gin.Context) {
@@ -119,7 +119,7 @@ func (h *Handler) showTransfer(c *gin.Context) {
 		writeServiceError(c, err)
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"transfer": transfer})
+	c.JSON(http.StatusOK, transfer)
 }
 
 func (h *Handler) createTransfer(c *gin.Context) {
@@ -145,7 +145,7 @@ func (h *Handler) createTransfer(c *gin.Context) {
 		writeServiceError(c, err)
 		return
 	}
-	c.JSON(http.StatusCreated, gin.H{"transfer": transfer})
+	c.JSON(http.StatusCreated, transfer)
 }
 
 func (h *Handler) listAccountBalances(c *gin.Context) {
@@ -154,7 +154,7 @@ func (h *Handler) listAccountBalances(c *gin.Context) {
 		writeServiceError(c, err)
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"account_balances": balances})
+	c.JSON(http.StatusOK, balances)
 }
 
 func parseID(c *gin.Context) (int64, error) {

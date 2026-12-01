@@ -26,7 +26,7 @@ fn index(connection: pog.Connection) -> wisp.Response {
     Ok(transfers) ->
       api_http.json_response(
         200,
-        json.object([#("transfers", json.array(transfers, codec.transfer_json))]),
+        json.array(transfers, codec.transfer_json),
       )
     Error(error) -> api_http.error_response(error)
   }
@@ -40,7 +40,7 @@ fn show(id: String, connection: pog.Connection) -> wisp.Response {
         Ok(transfer) ->
           api_http.json_response(
             200,
-            json.object([#("transfer", codec.transfer_json(transfer))]),
+            codec.transfer_json(transfer),
           )
         Error(error) -> api_http.error_response(error)
       }
@@ -58,7 +58,7 @@ fn create(body: String, connection: pog.Connection) -> wisp.Response {
             Ok(transfer) ->
               api_http.json_response(
                 201,
-                json.object([#("transfer", codec.transfer_json(transfer))]),
+                codec.transfer_json(transfer),
               )
             Error(error) -> api_http.error_response(error)
           }

@@ -22,12 +22,7 @@ fn index(connection: pog.Connection) -> wisp.Response {
     Ok(balances) ->
       api_http.json_response(
         200,
-        json.object([
-          #(
-            "account_balances",
-            json.array(balances, codec.account_balance_json),
-          ),
-        ]),
+        json.array(balances, codec.account_balance_json),
       )
     Error(error) -> api_http.error_response(error)
   }

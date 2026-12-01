@@ -133,3 +133,67 @@ func TestShowMissingAccountReturnsNotFound(t *testing.T) {
 		t.Fatalf("body = %s, want a not-found error", response.Body.String())
 	}
 }
+
+func TestSuccessResponsesUseBareObjectsAndArrays(t *testing.T) {
+	router := NewRouter(service.New(&repositoryStub{}))
+
+	indexPaths := []string{
+		"/api/v1/accounts",
+		"/api/v1/transfers",
+		"/api/v1/account_balances",
+	}
+	for _, path := range indexPaths {
+		t.Run("index "+path, func(t *testing.T) {
+			response := httptest.NewRecorder()
+			request := httptest.NewRequest(http.MethodGet, path, nil)
+
+			router.ServeHTTP(response, request)
+
+			if response.Code != http.StatusOK {
+				t.Fatalf("status = %d, want %d", response.Code, http.StatusOK)
+			}
+			if strings.TrimSpace(response.Body.String()) != "[]" {
+				t.Fatalf("body = %s, want a bare array", response.Body.String())
+			}
+		})
+	}
+
+	createTests := []struct {
+		path    string
+		body    string
+		wantKey string
+		notWant string
+	}{
+		{
+			path:    "/api/v1/accounts",
+			body:    `{"account":{"external_id":"account-1","track_balance":true}}`,
+			wantKey: `"external_id":"account-1"`,
+			notWant: `"account":`,
+		},
+		{
+			path:    "/api/v1/transfers",
+			body:    `{"transfer":{"external_id":"transfer-1","debit_account_id":1,"credit_account_id":2,"amount":100}}`,
+			wantKey: `"external_id":"transfer-1"`,
+			notWant: `"transfer":`,
+		},
+	}
+	for _, test := range createTests {
+		t.Run("create "+test.path, func(t *testing.T) {
+			response := httptest.NewRecorder()
+			request := httptest.NewRequest(http.MethodPost, test.path, strings.NewReader(test.body))
+			request.Header.Set("Content-Type", "application/json")
+
+			router.ServeHTTP(response, request)
+
+			if response.Code != http.StatusCreated {
+				t.Fatalf("status = %d, want %d; body: %s", response.Code, http.StatusCreated, response.Body.String())
+			}
+			if !strings.Contains(response.Body.String(), test.wantKey) {
+				t.Fatalf("body = %s, want it to contain %s", response.Body.String(), test.wantKey)
+			}
+			if strings.Contains(response.Body.String(), test.notWant) {
+				t.Fatalf("body = %s, want a bare resource", response.Body.String())
+			}
+		})
+	}
+}
