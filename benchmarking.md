@@ -58,6 +58,13 @@ use `APP_PORT` for Go. The scripts use the database port environment variables
 documented by each project (for example, `ELIXIR_POSTGRES_PORT`,
 `RUBY_POSTGRES_PORT`, or `RUBY_RODA_POSTGRES_PORT`).
 
+The Rails and Phoenix benchmark scripts run in production mode. Rails uses
+`POSTGRES_DB` (default `transaction_journal_development`) for its production
+primary database. Phoenix builds its production `DATABASE_URL` from the
+PostgreSQL environment variables above and generates a temporary
+`SECRET_KEY_BASE` for each run; set `DATABASE_URL` or `SECRET_KEY_BASE` to
+override those defaults.
+
 To run all six with the same options, run them sequentially to avoid competing
 for machine resources:
 

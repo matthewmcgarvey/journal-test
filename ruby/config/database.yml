@@ -91,9 +91,7 @@ test:
 production:
   primary: &primary_production
     <<: *default
-    database: transaction_journal_production
-    username: transaction_journal
-    password: <%= ENV["TRANSACTION_JOURNAL_DATABASE_PASSWORD"] %>
+    database: <%= ENV.fetch("POSTGRES_DB", "transaction_journal_development") %>
   cache:
     <<: *primary_production
     database: transaction_journal_production_cache

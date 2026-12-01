@@ -7,8 +7,8 @@ source "$ROOT_DIR/benchmark-common.sh"
 SERVICE_PORT="${PORT:-3000}"
 (
   cd "$ROOT_DIR/ruby"
-  bin/rails db:migrate
+  RAILS_ENV=production bin/rails db:migrate
 )
 
 run_api_benchmark "Ruby" "$SERVICE_PORT" "$ROOT_DIR/ruby" \
-  bin/rails server -b 127.0.0.1 -p "$SERVICE_PORT" --benchmark-args-- "$@"
+  env RAILS_ENV=production bin/rails server -b 127.0.0.1 -p "$SERVICE_PORT" --benchmark-args-- "$@"
