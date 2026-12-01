@@ -2,6 +2,12 @@
 set -euo pipefail
 
 BENCHMARK_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+DB_POOL_SIZE="${DB_POOL_SIZE:-10}"
+if [[ ! "$DB_POOL_SIZE" =~ ^[1-9][0-9]*$ ]]; then
+  echo "DB_POOL_SIZE must be a positive integer." >&2
+  exit 2
+fi
+export DB_POOL_SIZE
 BENCHMARK_SERVER_PID=""
 BENCHMARK_SERVER_LOG=""
 

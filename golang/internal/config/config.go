@@ -9,13 +9,15 @@ import (
 type Config struct {
 	Env         string
 	Port        int
+	DBPoolSize  int
 	DatabaseURL string
 }
 
 func Load() Config {
 	cfg := Config{
-		Env:  getEnv("APP_ENV", "development"),
-		Port: getEnvInt("APP_PORT", 8080),
+		Env:        getEnv("APP_ENV", "development"),
+		Port:       getEnvInt("APP_PORT", 8080),
+		DBPoolSize: getEnvInt("DB_POOL_SIZE", 10),
 		DatabaseURL: getEnv(
 			"DATABASE_URL",
 			fmt.Sprintf(

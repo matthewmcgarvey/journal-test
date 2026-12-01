@@ -12,8 +12,11 @@ import wisp/wisp_mist
 pub fn main() -> Nil {
   wisp.configure_logger()
   let pool_name = process.new_name("accounting_api_pool")
+  let pool_size = environment_int("DB_POOL_SIZE", 10)
+  let assert True = pool_size > 0 as "DB_POOL_SIZE must be a positive integer"
   let database_config =
     pog.default_config(pool_name)
+    |> pog.pool_size(pool_size)
     |> pog.host(environment("POSTGRES_HOST", "localhost"))
     |> pog.port(environment_int("GLEAM_POSTGRES_PORT", 5434))
     |> pog.database(environment("POSTGRES_DB", "accounting"))

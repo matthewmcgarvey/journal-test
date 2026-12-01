@@ -58,6 +58,11 @@ use `APP_PORT` for Go. The scripts use the database port environment variables
 documented by each project (for example, `ELIXIR_POSTGRES_PORT`,
 `RUBY_POSTGRES_PORT`, or `RUBY_RODA_POSTGRES_PORT`).
 
+Each benchmark server uses a database pool cap of 10 connections per server
+process. Set `DB_POOL_SIZE` to change the cap consistently across APIs. Go
+limits both open and idle connections to that value; OCaml passes it to
+Caqti's `CAQTI_POOL_MAX_SIZE` setting.
+
 The Rails and Phoenix benchmark scripts run in production mode. Rails uses
 `POSTGRES_DB` (default `transaction_journal_development`) for its production
 primary database. Phoenix builds its production `DATABASE_URL` from the
