@@ -7,6 +7,10 @@ Examples:
         --transfers 2000 --concurrency 25
     python3 benchmark.py --base-url http://localhost:3000 --amount 250
 
+Use a root-level benchmark-<project>.sh script to start a project API, run this
+benchmark against it, and stop the service. Pass benchmark options to the
+script.
+
 The script creates persistent records: one untracked source account, tracked
 accounts, funding transfers, and benchmark transfers. Use a disposable database.
 """
